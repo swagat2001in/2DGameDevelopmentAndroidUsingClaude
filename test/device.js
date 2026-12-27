@@ -25,7 +25,11 @@ const out = process.argv[2] || '.';
   let page = await start();
   await page.waitForSelector('#how[open]');
   await shot('1-help.png');
-  await page.tap('#close');
+  await page.click('#close');
+
+  // Touch events, not mouse events, because touch is what the page could mistake for scrolling.
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, point) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: point ? [{ x: point[0], y: point[1] }] : [] });
   const clues = await page.$$eval('#board rect', rects => {
     const text = [...document.querySelectorAll('#board text')];
     return rects.map(r => {
@@ -35,23 +39,28 @@ const out = process.argv[2] || '.';
     });
   });
   const n = Math.sqrt(clues.length), walls = E.solveWalls({ n, clues }, 2).walls;
-  const at = i => page.locator(`#board rect[data-i="${i}"]`);
-  for (let i = 0; i < walls.length; i++) if (walls[i]) await at(i).tap();
+  const middle = async i => {
+    const b = await page.locator(`#board rect[data-i="${i}"]`).boundingBox();
+    return [b.x + b.width / 2, b.y + b.height / 2];
+  };
+  for (let i = 0; i < walls.length; i++) {
+    if (!walls[i]) continue;
+    await touch('touchStart', await middle(i));
+    await touch('touchEnd');
+  }
   await page.waitForSelector('#s2.on');
   await shot('2-loop.png');
 
   const edges = E.solveLoop(n, walls).edges;
-  const middle = async i => { const b = await at(i).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
   let here = walls.indexOf(0), came = -1;
   const home = here;
-  await page.mouse.move(...await middle(here));
-  await page.mouse.down();
+  await touch('touchStart', await middle(here));
   do {
     came = E.edgesAt(n, walls, here).find(k => edges[k] === 1 && k !== came);
     here = E.edgeEnds(n, came).find(i => i !== here);
-    await page.mouse.move(...await middle(here));
+    await touch('touchMove', await middle(here));
   } while (here !== home);
-  await page.mouse.up();
+  await touch('touchEnd');
   await page.waitForSelector('#done:not([hidden])');
   await shot('3-done.png');
 

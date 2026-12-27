@@ -22,4 +22,4 @@ This is a rough playable version: no ads, purchases or store listing. The name a
 ## Build
 
 `./gradlew assembleDebug` writes `app/build/outputs/apk/debug/app-debug.apk`. It needs JDK 17 and the Android SDK, platform 36.
-Every push runs all the tests and keeps the APK on the workflow run, under Artifacts.
+Every push runs all the tests. When they pass on the default branch, the APK replaces the one on the `test-build` release.
