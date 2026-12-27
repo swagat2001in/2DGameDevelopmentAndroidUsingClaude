@@ -54,8 +54,10 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: wall-and-loop-apk }
+      - uses: actions/download-artifact@v4
+        with: { name: device-test }
       - run: mv app-debug.apk wall-and-loop.apk
       - run: |
           gh release view test-build || gh release create test-build --prerelease --target "$GITHUB_SHA" \
             --title "Test build" --notes "Rough playable version, replaced by each build that passes its tests. Signed with a public debug key, so for testing only."
-          gh release upload test-build wall-and-loop.apk --clobber
+          gh release upload test-build wall-and-loop.apk 2-loop.png 3-done.png --clobber
