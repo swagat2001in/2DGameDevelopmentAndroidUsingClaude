@@ -1,0 +1,39 @@
+:root { color-scheme: light; --bg: #f6c833; --ink: #1c1a14; --tile: #fffdf4; --dim: #8b8675; --loop: #d1203f; --glow: #9fe0e8; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+main { max-width: 480px; margin: 0 auto; padding: 8px 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 24px; margin: 0; text-align: center; }
+h2 { margin: 0 0 4px; font-size: 24px; }
+button { font: inherit; font-weight: 600; min-height: 44px; min-width: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--tile); color: var(--ink); }
+button:active { background: var(--ink); color: var(--tile); }
+button:disabled { opacity: .3; }
+button:focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; }
+header button { border: 0; background: none; font-size: 32px; line-height: 1; }
+#steps { list-style: none; display: flex; margin: 8px 0; padding: 0; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+#steps li { flex: 1; text-align: center; padding: 6px 4px; font-weight: 600; }
+#steps li.on { background: var(--ink); color: var(--tile); }
+#rule { margin: 0 0 10px; min-height: 68px; }
+#board { display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; background: var(--ink); border-radius: 10px; }
+#msg { min-height: 45px; margin: 8px 0; font-weight: 600; }
+#tools { display: flex; flex-wrap: wrap; gap: 8px; }
+#tools button { flex: 1 1 auto; }
+#done { margin-top: 12px; background: var(--ink); color: var(--tile); border-radius: 10px; padding: 16px; }
+#done button { margin-top: 4px; }
+[hidden] { display: none !important; }
+dialog { max-width: 400px; width: calc(100% - 32px); border: 0; border-radius: 14px; background: var(--tile); color: var(--ink); padding: 20px; }
+dialog::backdrop { background: rgb(28 26 20 / .7); }
+dialog div { display: flex; gap: 8px; }
+dialog button { flex: 1; }
+.tile { fill: var(--tile); }
+.wall { fill: var(--ink); }
+.brick { stroke: #6d6650; stroke-width: 3; }
+.lit { fill: var(--glow); }
+.num { font: 700 48px system-ui, Roboto, sans-serif; text-anchor: middle; dominant-baseline: central; fill: var(--ink); }
+.num.ok { fill: #b3ad99; }
+.num.over { fill: var(--loop); }
+.dot { fill: var(--dim); }
+.line { stroke: var(--loop); stroke-width: 20; stroke-linecap: round; }
+.node { fill: #d9d4c2; }
+.won .line { stroke: #0d7f5f; }

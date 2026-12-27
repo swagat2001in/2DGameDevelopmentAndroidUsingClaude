@@ -1,0 +1,34 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.wallloop.daily'
+    compileSdk 36
+
+    defaultConfig {
+        // Placeholder. It can change freely until the first Play Store upload, and never after.
+        applicationId 'com.wallloop.daily'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+    }
+
+    // The game itself lives in /web and is packed into the app as it is.
+    sourceSets.main.assets.srcDirs = ['../web']
+
+    // A shared debug key lets each test build install over the last one and keep saved games.
+    // It protects nothing: a store build needs its own private key, kept out of this repository.
+    signingConfigs.debug {
+        storeFile file('debug.keystore')
+        storePassword 'android'
+        keyAlias 'androiddebugkey'
+        keyPassword 'android'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
